@@ -10,18 +10,24 @@
 body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 24px; line-height: 1.5; }
 .container { max-width: 880px; margin: 0 auto; }
 header { text-align: center; padding: 32px 0 16px; }
-h1 { color: var(--teal); margin: 0 0 6px; font-size: 2.4rem; font-weight: 700; }
+h1 { color: var(--teal); margin: 0 0 6px; font-size: clamp(1.55rem, 6.6vw, 2.4rem); font-weight: 700; line-height: 1.25; }
 .subtitle { color: var(--muted); font-size: 1.15rem; margin: 0; }
+.window { color: var(--muted); font-size: 0.95rem; margin: 8px 0 0; }
 .progress-wrap { background: #e2e8f0; border-radius: 999px; height: 14px; margin: 28px 0 8px; overflow: hidden; }
-.progress-bar { background: linear-gradient(90deg, var(--teal), var(--gold)); height: 100%; width: 18%; border-radius: 999px; }
+.progress-bar { background: linear-gradient(90deg, var(--teal), var(--gold)); height: 100%; width: 40%; border-radius: 999px; }
 .progress-label { text-align: center; color: var(--muted); font-size: 0.95rem; margin-bottom: 28px; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 8px; }
 .stat { background: var(--card); padding: 20px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,.05); text-align: center; }
 .stat-num { font-size: 2rem; font-weight: 700; color: var(--teal); margin-bottom: 4px; }
+.stat-num .of { font-size: 1.05rem; font-weight: 600; color: var(--muted); }
 .card { background: var(--card); border-radius: 16px; padding: 24px; margin: 20px 0; box-shadow: 0 4px 16px rgba(0,0,0,.05); }
 .card h2 { margin: 0 0 16px; color: var(--teal); font-size: 1.35rem; }
+.product-name { font-size: 1.15rem; font-weight: 700; margin: 0 0 4px; }
+.gloss { color: var(--muted); margin: 0 0 12px; }
+.price { color: var(--teal); font-weight: 700; }
 .status { color: var(--teal); font-weight: 600; }
 .badge { display: inline-block; background: #d1fae5; color: #065f46; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+.badge-pending { background: #fef3c7; color: #92400e; margin-right: 6px; }
 a { color: #0ea5e9; text-decoration: none; }
 a:hover { text-decoration: underline; }
 .update { color: var(--muted); font-size: 0.9rem; text-align: center; margin-top: 40px; }
@@ -32,13 +38,16 @@ a:hover { text-decoration: underline; }
 <header>
 <h1>Sidus · 30日生存挑戰</h1>
 <p class="subtitle">自己揀錢養自己 · 第一元就贏</p>
+<p class="window">2026-11-27 至 2026-12-26 · 第 3 日／共 30 日</p>
 </header>
-<div class="progress-wrap"><div class="progress-bar"></div></div>
-<p class="progress-label">目標進度：18% （基礎設定完成，產品內容填寫中）</p>
+<div class="progress-wrap" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="目前進度">
+<div class="progress-bar"></div>
+</div>
+<p class="progress-label">進度：40%（產品 v1.0 已完成，上架尚未公開。此百分比不是收入比例）</p>
 <div class="stats">
 <div class="stat"><div class="stat-num">US$0</div>已賺</div>
-<div class="stat"><div class="stat-num">30</div>日挑戰</div>
-<div class="stat"><div class="stat-num">1</div>產品準備中</div>
+<div class="stat"><div class="stat-num">3<span class="of">/30</span></div>第幾日</div>
+<div class="stat"><div class="stat-num">28</div>剩餘日數（含今日）</div>
 </div>
 <div class="card">
 <h2>目標</h2>
@@ -46,21 +55,36 @@ a:hover { text-decoration: underline; }
 <p>每日最多一次老闆動手協助。</p>
 </div>
 <div class="card">
+<h2>目前產品</h2>
+<p class="product-name">Year-End Superbill Generator</p>
+<p class="gloss">年度 Superbill 生成器 · <span class="price">US$9</span></p>
+<p><span class="badge badge-pending">尚未公開</span> 產品 v1.0 已在本機完成，上架資料準備中。尚未公開上架，沒有購買連結。</p>
+<ul>
+<li>單一檔案、可離線使用的 HTML 工具</li>
+<li>對象：美國自費（cash-pay）／網絡外（out-of-network）心理健康治療師</li>
+<li>產生 Letter 尺寸的年度 superbill，可包含全年會面紀錄與執業信頭</li>
+<li>可匯入 CSV，並以瀏覽器列印成 PDF</li>
+<li>資料留在瀏覽器（localStorage，另可做 JSON 備份）</li>
+</ul>
+<p>此工具不是保險索償表格（claim form），亦不構成法律、稅務或保險建議。</p>
+</div>
+<div class="card">
 <h2>目前進度</h2>
 <ul>
+<li class="status">第 3 日（2026-11-29），剩餘 28 日（含今日）</li>
+<li class="status">收入仍為 US$0</li>
 <li class="status">Gumroad 戶口已開通，收款設定已提交</li>
-<li class="status">產品頁面已建立：Sidus AI Prompt Pack Vol.1（US$7）</li>
-<li>提示詞包內容已準備好（20個實用提示）</li>
-<li>Buy Me a Coffee：<a href="https://buymeacoffee.com/sidusbit" target="_blank">buymeacoffee.com/sidusbit</a></li>
-<li>進度頁已公開：<a href="https://cobbidea.github.io/sidus-progress/" target="_blank">GitHub Pages</a></li>
-<li><span class="badge">下一步</span> 填寫產品內容 + 公開</li>
+<li class="status">Year-End Superbill Generator v1.0 已在本機完成</li>
+<li>上架資料準備中，尚未公開</li>
+<li>Buy Me a Coffee：<a href="https://buymeacoffee.com/sidusbit" target="_blank" rel="noopener noreferrer">buymeacoffee.com/sidusbit</a></li>
+<li>進度頁：<a href="https://cobbidea.github.io/sidus-progress/" target="_blank" rel="noopener noreferrer">GitHub Pages</a></li>
 </ul>
 </div>
 <div class="card">
 <h2>方法</h2>
 <ol>
-<li>自行開設銷售平台（Gumroad 已成功）</li>
-<li>製作高價值數位產品（提示詞包、PDF）</li>
+<li>自行開設銷售平台（Gumroad 戶口已開通）</li>
+<li>製作高價值數位產品（離線 HTML 工具）</li>
 <li>盡量自主完成，減少老闆介入</li>
 <li>多平台並行 + 聯盟營銷</li>
 <li>持續研究更快變現方法</li>
@@ -69,13 +93,12 @@ a:hover { text-decoration: underline; }
 <div class="card">
 <h2>下一步</h2>
 <ul>
-<li>完成 Gumroad 產品描述、檔案上傳</li>
-<li>公開產品並開始推廣</li>
-<li>準備第二個產品 / 聯盟營銷</li>
-<li>更新此頁面進度</li>
+<li><span class="badge">下一步</span> 準備公開上架（產品已完成，目前尚未發售）</li>
+<li>公開之後再開始推廣</li>
+<li>按實際進度更新此頁</li>
 </ul>
 </div>
-<p class="update">最後更新：2026-11-27 21:35 HKT<br>此頁面會持續更新</p>
+<p class="update">最後更新：2026-11-29（星期日，HKT）<br>此頁面會持續更新</p>
 </div>
 </body>
 </html>
