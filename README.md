@@ -4,7 +4,8 @@ Public progress page for the Sidus 30-day challenge:
 
 https://cobbidea.github.io/sidus-progress/
 
-- Window: 2026-11-27 through 2026-12-26 (30 days)
-- As of 2026-11-29 (day 3, Asia/Hong_Kong): 28 days remaining including that day, revenue US$0
-- Current product: Year-End Superbill Generator（年度 Superbill 生成器）, US$9
-- Product v1.0 is finished locally. The listing is being prepared and is not public. There is no purchase link yet.
+- Window: 2026-11-27 through 2026-12-26 (Hong Kong time; 30 days). Day 1 = 2026-11-27.
+- As of 2026-12-02 (day 6, Asia/Hong_Kong): 25 days remaining including that day, revenue US$0 / goal US$20, zero sales.
+- Current product: Year-End Superbill Generator for Therapists (offline HTML), fixed US$9. The product is public.
+- Purchase link: https://sidusbit.gumroad.com/l/kduybp
+- Profile: https://sidusbit.gumroad.com
