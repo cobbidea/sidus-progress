@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fictional sample superbill for family-therapy sessions (J.L., eight visits in 2026). For layout preview only.">
+  <link rel="canonical" href="https://cobbidea.github.io/sidus-progress/superbill/sample-jl.html">
+  <meta name="robots" content="index,follow">
+  <title>Sample Superbill — J.L. (fictional)</title>
+  <style>
+
+
+:root {
+  --ink: #1c1917;
+  --muted: #57534e;
+  --faint: #78716c;
+  --line: #d6d3d1;
+  --line-strong: #a8a29e;
+  --paper: #f5f4f1;
+  --surface: #ffffff;
+  --navy: #1b365d;
+  --navy-deep: #12243f;
+  --navy-soft: #e8eef6;
+  --gold: #8a7340;
+  --danger: #9f1239;
+  --danger-soft: #fdf2f4;
+  --ok: #3f6212;
+  --ok-soft: #f3f7eb;
+  --warn: #92400e;
+  --warn-soft: #fff7ed;
+  --shadow: 0 1px 2px rgba(28, 25, 23, 0.06), 0 8px 24px rgba(28, 25, 23, 0.06);
+  --font-ui: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+  --sidebar-w: 300px;
+  --preview-w: 420px;
+  --radius: 8px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { height: 100%; }
+body {
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 13.5px;
+  line-height: 1.45;
+  min-height: 100%;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 18px;
+  background: var(--navy-deep);
+  color: #f8fafc;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 3px solid var(--gold);
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-mark {
+  flex: 0 0 auto;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(255,255,255,0.35);
+  display: grid; place-items: center;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: 13px;
+  color: #fde68a;
+}
+.topbar h1 { font-size: 15.5px; font-weight: 650; letter-spacing: 0.01em; }
+.tagline { font-size: 11.5px; color: #cbd5e1; margin-top: 1px; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  color: #e2e8f0;
+  font-size: 11px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.pill-dot { width: 7px; height: 7px; border-radius: 50%; background: #86efac; box-shadow: 0 0 0 3px rgba(134,239,172,0.18); }
+.btn {
+  border: 1px solid transparent;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.btn:hover { filter: brightness(0.98); }
+.btn:focus-visible, .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible, .table-wrap input:focus-visible, .table-wrap select:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 1px;
+}
+.btn-primary { background: #fde68a; color: var(--navy-deep); border-color: #f3d16a; }
+.btn-primary:hover { background: #f8d56b; }
+.btn-ghost { background: transparent; color: #f8fafc; border-color: rgba(255,255,255,0.22); }
+.btn-ghost:hover { background: rgba(255,255,255,0.08); }
+.btn-secondary { background: var(--surface); border-color: var(--line-strong); color: var(--navy); }
+.btn-danger { background: var(--danger-soft); color: var(--danger); border-color: #f0c4ce; }
+.btn-sm { padding: 4px 8px; font-size: 12px; font-weight: 600; }
+.btn-icon { padding: 3px 7px; font-weight: 700; color: var(--muted); border-color: var(--line); background: var(--surface); }
+.btn-icon:hover { color: var(--danger); border-color: #f0c4ce; background: var(--danger-soft); }
+.workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--preview-w);
+  min-height: 0;
+}
+.sidebar, .preview-col, .main {
+  min-height: 0;
+}
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  overflow: auto;
+  padding: 14px 14px 28px;
+}
+.preview-col {
+  background: #eceae4;
+  border-left: 1px solid var(--line);
+  overflow: auto;
+  padding: 14px 14px 32px;
+}
+.main {
+  overflow: auto;
+  padding: 16px 18px 40px;
+}
+.section { margin-bottom: 18px; }
+.section-h {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  margin-bottom: 8px;
+}
+.section-h h2 {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+  font-weight: 700;
+}
+.hint { font-size: 11.5px; color: var(--muted); }
+.hint a, .help-block a { color: var(--navy); }
+.field { margin-bottom: 8px; }
+.field label, .label {
+  display: block;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.field input, .field select, .field textarea,
+.inline-fields input, .inline-fields select,
+.table-wrap input, .table-wrap select {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  padding: 6px 8px;
+  background: var(--surface);
+}
+.field textarea { resize: vertical; min-height: 58px; }
+.field input.invalid, .table-wrap input.invalid { border-color: var(--danger); background: var(--danger-soft); }
+.field-msg { font-size: 10.5px; color: var(--danger); margin-top: 2px; min-height: 0; }
+.row2, .row3 { display: grid; gap: 8px; }
+.row2 { grid-template-columns: 1fr 1fr; }
+.row3 { grid-template-columns: 1fr 70px 80px; }
+.client-list { display: flex; flex-direction: column; gap: 4px; }
+.client-item {
+  display: flex; align-items: center; gap: 6px;
+  width: 100%; text-align: left;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 6px;
+  padding: 7px 8px;
+  color: inherit;
+}
+.client-item:hover { border-color: var(--navy); }
+.client-item.active { background: var(--navy-soft); border-color: var(--navy); }
+.client-item .cn { font-weight: 650; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.client-item .cm { font-size: 11px; color: var(--faint); }
+.help-block {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 11px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.help-block h3 { font-size: 12px; color: var(--ink); margin-bottom: 4px; }
+.help-block ul { margin: 6px 0 0; padding-left: 16px; }
+.help-block li { margin: 3px 0; }
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: end;
+  margin-bottom: 12px;
+}
+.toolbar .field { margin: 0; min-width: 140px; }
+.toolbar-spacer { flex: 1; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.card h2 { font-size: 15px; font-weight: 700; color: var(--navy-deep); }
+.totals-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+.total-cell {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.total-cell .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 650; }
+.total-cell .v { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--navy-deep); }
+.table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 6px; }
+table.sessions {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 880px;
+  font-size: 12.5px;
+}
+table.sessions th {
+  text-align: left;
+  background: var(--navy);
+  color: #f8fafc;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 650;
+  padding: 7px 6px;
+  position: sticky; top: 0; z-index: 1;
+}
+table.sessions td { padding: 4px; border-bottom: 1px solid var(--line); vertical-align: middle; background: var(--surface); }
+table.sessions tr:nth-child(even) td { background: #fafaf9; }
+table.sessions input, table.sessions select { padding: 5px 6px; border-color: var(--line); }
+.col-date { width: 132px; }
+.col-cpt { width: 108px; }
+.col-icd { width: 110px; }
+.col-dur { width: 70px; }
+.col-pos { width: 86px; }
+.col-fee, .col-paid { width: 90px; }
+.col-notes { min-width: 120px; }
+.col-act { width: 40px; text-align: center; }
+.empty {
+  padding: 22px 16px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.codes-box details { margin-top: 8px; }
+.codes-box summary { cursor: pointer; font-weight: 650; color: var(--navy); font-size: 12.5px; }
+.code-table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 6px; }
+.code-table th, .code-table td { text-align: left; padding: 3px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.code-table code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; color: var(--navy-deep); }
+.warn-banner, .ok-banner {
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+  margin: 8px 0;
+}
+.warn-banner { background: var(--warn-soft); color: var(--warn); border: 1px solid #fcd34d; }
+.ok-banner { background: var(--ok-soft); color: var(--ok); border: 1px solid #bbf7d0; }
+.app-disclaimer {
+  background: #f8f5ef;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+  padding: 8px 18px 10px;
+}
+.app-disclaimer strong { color: var(--ink); }
+.preview-col h2 { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); font-weight: 700; margin-bottom: 8px; }
+.paper-stack { display: flex; flex-direction: column; gap: 16px; align-items: center; }
+.paper {
+  width: 8.5in;
+  min-height: 11in;
+  background: white;
+  color: #111;
+  box-shadow: 0 2px 10px rgba(28,25,23,0.12);
+  transform-origin: top center;
+}
+.paper-scale-wrap { width: 100%; overflow: hidden; display: flex; justify-content: center; }
+.preview-note { font-size: 11px; color: var(--muted); margin: 0 0 10px; }
+/* Superbill document (shared by preview + print) */
+.sb { font-family: var(--font-serif); color: #111; padding: 0.55in 0.6in 0.7in; }
+.sb * { box-sizing: border-box; }
+.sb-letterhead { border-bottom: 2.25pt solid var(--navy); padding-bottom: 8px; margin-bottom: 10px; }
+.sb-practice { font-size: 16.5pt; font-weight: 700; color: var(--navy-deep); letter-spacing: 0.01em; line-height: 1.2; }
+.sb-clinician { font-size: 11pt; margin-top: 2px; }
+.sb-addr { font-size: 9pt; font-family: var(--font-ui); color: #333; margin-top: 4px; line-height: 1.35; }
+.sb-ids { font-size: 8.5pt; font-family: var(--font-ui); margin-top: 5px; color: #222; }
+.sb-title {
+  text-align: center;
+  font-size: 13pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  margin: 10px 0 6px;
+  color: var(--navy-deep);
+}
+.sb-meta { width: 100%; font-family: var(--font-ui); font-size: 9pt; margin-bottom: 8px; }
+.sb-meta td { padding: 1px 0; vertical-align: top; }
+.sb-box {
+  border: 0.75pt solid #222;
+  padding: 6px 8px;
+  margin: 0 0 8px;
+  font-family: var(--font-ui);
+  font-size: 9pt;
+}
+.sb-box h3 {
+  font-family: var(--font-ui);
+  font-size: 8pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 4px;
+  color: var(--navy);
+}
+.sb-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
+.sb-table { width: 100%; border-collapse: collapse; font-family: var(--font-ui); font-size: 8pt; }
+.sb-table th, .sb-table td { border-bottom: 0.5pt solid #ccc; padding: 2.5px 4px; vertical-align: top; }
+.sb-table th {
+  border-bottom: 1pt solid var(--navy);
+  text-align: left;
+  font-size: 7.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--navy-deep);
+  font-weight: 700;
+}
+.sb-table .num, .sb-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.sb-table .ctr, .sb-table th.ctr { text-align: center; }
+.sb-run-disc th {
+  border: none;
+  border-top: 0.4pt solid #ccc;
+  font-size: 6.8pt;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  color: #333;
+  padding: 3px 0 5px;
+  line-height: 1.3;
+}
+.sb-runhead th {
+  border: none;
+  border-bottom: 0.5pt solid #999;
+  font-size: 7.5pt;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: #333;
+  padding: 0 0 4px;
+}
+.sb-totals { width: 100%; margin-top: 8px; font-family: var(--font-ui); font-size: 9.5pt; }
+.sb-totals td { padding: 2px 0; }
+.sb-totals .lab { text-align: right; padding-right: 12px; color: #333; }
+.sb-totals .amt { text-align: right; width: 1.4in; font-variant-numeric: tabular-nums; }
+.sb-totals .grand td { border-top: 1.25pt solid var(--navy); font-weight: 700; padding-top: 5px; font-size: 10.5pt; }
+.sb-closing { page-break-inside: avoid; break-inside: avoid; }
+.sb-sign { margin-top: 14px; font-family: var(--font-ui); font-size: 9pt; }
+.sb-sign p { margin: 0 0 10px; }
+.sb-sign-row { display: grid; grid-template-columns: 1fr 0.46fr; gap: 24px; margin-top: 18px; }
+.sb-line { border-top: 0.75pt solid #222; padding-top: 3px; }
+.sb-disc {
+  margin-top: 10px;
+  font-family: var(--font-ui);
+  font-size: 7.2pt;
+  line-height: 1.35;
+  color: #333;
+  border-top: 0.5pt solid #999;
+  padding-top: 6px;
+  page-break-inside: avoid;
+}
+.sb-sample-watermark {
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 8pt;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9f1239;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.sb-empty { font-family: var(--font-ui); font-size: 10pt; color: #555; padding: 24px 0; text-align: center; }
+.modal-back {
+  position: fixed; inset: 0;
+  background: rgba(18, 36, 63, 0.45);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 50;
+  padding: 20px;
+}
+.modal {
+  background: var(--surface);
+  border-radius: 10px;
+  max-width: 520px;
+  width: 100%;
+  padding: 18px 18px 16px;
+  box-shadow: 0 16px 50px rgba(0,0,0,0.2);
+}
+.modal h2 { font-size: 16px; margin-bottom: 8px; color: var(--navy-deep); }
+.modal p { margin: 0 0 8px; color: var(--muted); }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.hidden { display: none !important; }
+@media (max-width: 1280px) {
+  .workspace { grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
+  .preview-col { display: none; }
+  .workspace.show-preview { grid-template-columns: minmax(0, 1fr) var(--preview-w); }
+  .workspace.show-preview .sidebar, .workspace.show-preview .main { display: none; }
+  .workspace.show-preview .preview-col { display: block; }
+}
+@media (max-width: 860px) {
+  .workspace { grid-template-columns: 1fr; }
+  .sidebar { border-right: none; border-bottom: 1px solid var(--line); overflow: visible; }
+  .topbar { flex-wrap: wrap; }
+  .row3 { grid-template-columns: 1fr 1fr 1fr; }
+}
+@media print {
+  body { background: white !important; }
+  .app, .modal-back { display: none !important; }
+  #print-root { display: block !important; }
+  #print-root.hidden { display: block !important; }
+  .sb { padding: 0; }
+  .sb-table thead { display: table-header-group; }
+  .sb-table tr, .sb-closing { page-break-inside: avoid; break-inside: avoid; }
+  .sb-letterhead, .sb-box { page-break-inside: avoid; }
+  @page { size: letter portrait; margin: 0.5in 0.55in 0.6in 0.55in; }
+  .sb-disc { break-inside: avoid; }
+}
+@media (min-width: 1281px) {
+  #btn-close-preview { display: none; }
+}
+
+  
+body { background: #eceae4; margin: 0; padding: 24px 16px 48px; }
+.sb-footer-fixed { position: static; margin: 16px auto 0; max-width: 8.5in; padding: 8px 0.6in 0; }
+.page {
+  width: 8.5in;
+  min-height: 11in;
+  margin: 0 auto;
+  background: white;
+  box-shadow: 0 2px 10px rgba(28,25,23,0.12);
+  padding: 0.5in 0.55in 0.72in;
+}
+.banner {
+  max-width: 8.5in;
+  margin: 0 auto 16px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  color: #9f1239;
+  font-weight: 650;
+  text-align: center;
+}
+@media print {
+  body { background: white; padding: 0; }
+  .banner { display: none; }
+  .page { box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  .sb { padding: 0; }
+  .sb-footer-fixed { position: fixed; left: 0; right: 0; bottom: 0; max-width: none; }
+  @page { size: letter portrait; margin: 0.5in 0.55in 0.72in 0.55in; }
+}
+  
+  .public-sample-banner { background:#12243f; color:#f8fafc; padding:10px 16px; font-family:"Segoe UI",system-ui,sans-serif; font-size:14px; line-height:1.45; }
+  .public-sample-banner a { color:#fde68a; font-weight:700; }
+  .public-sample-banner strong { color:#fff; }
+  @media print { .public-sample-banner { display:none !important; } }
+</style>
+</head>
+<body>
+<div class="public-sample-banner">
+  <strong>Fictional sample only.</strong> Names, identifiers, and codes are invented and labeled as sample data.
+  This is not the paid generator.
+  <a href="https://cobbidea.github.io/sidus-progress/superbill/">Product page</a>
+  ·
+  <a href="https://sidusbit.gumroad.com/l/kduybp">Buy the generator — US$9</a>
+</div>
+
+  <p class="banner">SAMPLE — fictional data for preview only. Open this file and use Print / Save as PDF if you want a paper copy of the sample layout.</p>
+  <div class="page">
+    <div class="sb"><div class="sb-sample-watermark">Sample — fictional data for preview only</div><div class="sb-letterhead"><div class="sb-practice">Harbor Street Counseling, PLLC</div><div class="sb-clinician">Jordan Hale, LCSW</div><div class="sb-addr">1847 Harbor Street, Suite 200<br>Portland, OR 97205<br>Phone (555) 555-0142 · Fax (555) 555-0143 · billing@harborstreet-sample.example</div><div class="sb-ids">NPI 1999999992 &nbsp;&nbsp; TIN/EIN 12-3456789 &nbsp;&nbsp; License LCSW-44521 (OR)</div></div><div class="sb-title">SUPERBILL</div><table class="sb-meta"><tbody><tr><td><strong>Statement period:</strong> 01/01/2026 – 12/31/2026</td><td><strong>Statement date:</strong> 11/28/2026</td><td><strong>Document no.:</strong> SB-2026-JL</td></tr></tbody></table><div class="sb-box"><h3>Client</h3><div class="sb-cols"><div><strong>Name or code:</strong> J.L.</div><div><strong>Date of birth:</strong> 11/02/1991</div><div><strong>Address:</strong> 410 Mason Court, Beaverton, OR 97005</div></div></div><div class="sb-box"><h3>Diagnosis codes (ICD-10-CM)</h3>Z63.0</div><table class="sb-table"><thead><tr class="sb-runhead"><th colspan="8">Harbor Street Counseling, PLLC — Superbill for J.L. — 01/01/2026 – 12/31/2026</th></tr><tr class="sb-run-disc"><th colspan="8">This is a superbill (itemized statement of services), not a claim form, and not legal, tax, or insurance advice. Acceptance varies by plan. The treating clinician is responsible for all codes and information.</th></tr><tr><th>Date of service</th><th class="ctr">POS</th><th>CPT / HCPCS</th><th>ICD-10-CM</th><th class="ctr">Minutes</th><th class="num">Charge</th><th class="num">Amount paid</th><th>Notes</th></tr></thead><tbody><tr><td>02/05/2026</td><td class="ctr">11</td><td>90847</td><td>Z63.0</td><td class="ctr">50</td><td class="num">$185.00</td><td class="num">$185.00</td><td>Family psychotherapy, patient present</td></tr><tr><td>02/19/2026</td><td class="ctr">11</td><td>90847</td><td>Z63.0</td><td class="ctr">50</td><td class="num">$185.00</td><td class="num">$185.00</td><td></td></tr><tr><td>03/05/2026</td><td class="ctr">11</td><td>90847</td><td>Z63.0</td><td class="ctr">50</td><td class="num">$185.00</td><td class="num">$185.00</td><td></td></tr><tr><td>03/19/2026</td><td class="ctr">11</td><td>90847</td><td>Z63.0</td><td class="ctr">50</td><td class="num">$185.00</td><td class="num">$185.00</td><td></td></tr><tr><td>04/09/2026</td><td class="ctr">11</td><td>90847</td><td>Z63.0</td><td class="ctr">50</td><td class="num">$185.00</td><td class="num">$185.00</td><td></td></tr><tr><td>05/07/2026</td><td class="ctr">11</td><td>90847</td><td>Z63.0</td><td class="ctr">50</td><td class="num">$185.00</td><td class="num">$185.00</td><td></td></tr><tr><td>06/11/2026</td><td class="ctr">11</td><td>90847</td><td>Z63.0</td><td class="ctr">50</td><td class="num">$185.00</td><td class="num">$185.00</td><td></td></tr><tr><td>09/17/2026</td><td class="ctr">11</td><td>90847</td><td>Z63.0</td><td class="ctr">50</td><td class="num">$185.00</td><td class="num">$185.00</td><td></td></tr></tbody></table><div class="sb-closing"><table class="sb-totals"><tbody><tr><td class="lab">Total charges</td><td class="amt">$1,480.00</td></tr><tr><td class="lab">Total payments</td><td class="amt">$1,480.00</td></tr><tr class="grand"><td class="lab">Balance</td><td class="amt">$0.00</td></tr></tbody></table><div class="sb-sign"><p>I certify that the services listed on this statement were provided as described.</p><div class="sb-sign-row"><div class="sb-line">Provider signature<br><span style="font-size:8.5pt;color:#333;">Jordan Hale, LCSW</span></div><div class="sb-line">Date</div></div></div><div class="sb-disc">This document is a superbill (an itemized statement of services) for the client’s records and for possible out-of-network reimbursement. It is not a health-insurance claim form (including CMS-1500), and it is not legal, tax, or insurance advice. Acceptance, required fields, and reimbursement vary by insurer and plan. This document is not guaranteed to be accepted or paid by any insurer, plan, or agency. The treating clinician is solely responsible for the accuracy and completeness of all information, including procedure and diagnosis codes.</div></div></div>
+  </div>
+</body>
+</html>

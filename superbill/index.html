@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year-End Superbill Generator for Therapists — Offline HTML, Full Year of Sessions</title>
+<meta name="description" content="A one-time US$9 offline HTML tool for cash-pay and out-of-network therapists. Put a full year of sessions on a Letter-size superbill and print or save a PDF in your browser. Nothing is uploaded.">
+<link rel="canonical" href="https://cobbidea.github.io/sidus-progress/superbill/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Year-End Superbill Generator for Therapists">
+<meta property="og:description" content="Print a professional, Letter-size superbill for a full year of therapy sessions. Offline HTML, US$9 one-time. Nothing is uploaded.">
+<meta property="og:url" content="https://cobbidea.github.io/sidus-progress/superbill/">
+<meta property="og:image" content="https://public-files.gumroad.com/a9cm5a53i0obgvysoeyvrfjqtjcw">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Year-End Superbill Generator for Therapists">
+<meta name="twitter:description" content="Offline HTML tool. Full year of sessions on one Letter-size superbill. US$9 one-time.">
+<meta name="twitter:image" content="https://public-files.gumroad.com/a9cm5a53i0obgvysoeyvrfjqtjcw">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Year-End Superbill Generator for Therapists",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Windows, macOS, Linux (modern desktop browser)",
+  "description": "An offline, single-file HTML tool that lets cash-pay and out-of-network mental-health therapists produce a Letter-size superbill covering a full year of sessions and print or save it as a PDF. Data stays in the browser.",
+  "url": "https://cobbidea.github.io/sidus-progress/superbill/",
+  "image": "https://public-files.gumroad.com/a9cm5a53i0obgvysoeyvrfjqtjcw",
+  "offers": {
+    "@type": "Offer",
+    "price": "9.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://sidusbit.gumroad.com/l/kduybp"
+  },
+  "isAccessibleForFree": false
+}
+</script>
+<style>
+:root {
+  --ink:#1c1917; --muted:#57534e; --faint:#78716c; --line:#d6d3d1;
+  --paper:#f5f4f1; --surface:#fff; --navy:#1b365d; --navy-deep:#12243f;
+  --navy-soft:#e8eef6; --gold:#8a7340; --gold-soft:#f8f1e3;
+}
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; }
+body {
+  font-family:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color:var(--ink); background:var(--paper); line-height:1.55; font-size:17px;
+}
+a { color:#1d4e89; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:880px; margin:0 auto; padding:0 22px 64px; }
+.top {
+  background:var(--navy-deep); color:#f8fafc;
+  border-bottom:3px solid #c9a227; padding:14px 22px;
+}
+.top-inner { max-width:880px; margin:0 auto; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center; }
+.top small { color:#cbd5e1; }
+.top a { color:#fde68a; font-weight:700; text-decoration:none; }
+.hero { padding:40px 0 8px; }
+.kicker {
+  display:inline-block; font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--gold); font-weight:700; margin:0 0 10px;
+}
+h1 { font-size:clamp(1.7rem, 4vw, 2.35rem); line-height:1.2; margin:0 0 12px; color:var(--navy-deep); }
+.lede { font-size:1.12rem; color:var(--muted); margin:0 0 22px; max-width:40rem; }
+.price { font-weight:700; color:var(--navy); }
+.cta {
+  display:inline-block; background:var(--navy-deep); color:#fff; font-weight:700;
+  text-decoration:none; padding:12px 18px; border-radius:8px; margin:0 10px 10px 0;
+}
+.cta:hover { text-decoration:none; filter:brightness(1.08); }
+.cta-secondary {
+  display:inline-block; background:var(--surface); color:var(--navy-deep);
+  border:1px solid var(--line-strong, #a8a29e); font-weight:700;
+  text-decoration:none; padding:11px 16px; border-radius:8px; margin:0 10px 10px 0;
+}
+.cta-secondary:hover { text-decoration:none; background:var(--navy-soft); }
+.note { color:var(--faint); font-size:0.92rem; margin:8px 0 0; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin:28px 0; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px 18px 16px; }
+.card h2, section h2 { color:var(--navy); font-size:1.2rem; margin:0 0 10px; }
+.card h3 { margin:0 0 6px; font-size:1rem; color:var(--navy-deep); }
+.card p, section p { margin:0 0 10px; }
+.card ul, section ul, section ol { margin:0 0 12px; padding-left:1.2rem; }
+.card li, section li { margin:0 0 6px; }
+section { margin:32px 0; }
+.samples a.sample {
+  display:block; background:var(--surface); border:1px solid var(--line);
+  border-radius:12px; padding:16px 18px; text-decoration:none; color:inherit;
+}
+.samples a.sample:hover { border-color:var(--navy); background:var(--navy-soft); text-decoration:none; }
+.samples strong { color:var(--navy-deep); }
+.samples span { display:block; color:var(--muted); font-size:0.95rem; margin-top:4px; }
+.disclaimer {
+  background:var(--gold-soft); border:1px solid #e4d3a8; border-radius:12px;
+  padding:16px 18px; font-size:0.95rem; color:var(--muted);
+}
+footer {
+  margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
+  color:var(--faint); font-size:0.9rem;
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="top-inner">
+    <div><strong>Year-End Superbill Generator</strong><br><small>Offline HTML · for cash-pay and out-of-network therapists</small></div>
+    <a href="https://sidusbit.gumroad.com/l/kduybp">Buy on Gumroad — US$9</a>
+  </div>
+</div>
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">For U.S. cash-pay and out-of-network clinicians</p>
+    <h1>A full year of sessions on one professional superbill — not a six-line form.</h1>
+    <p class="lede">In December and January, a client often asks for every visit from the year on one statement. This is a single HTML file you keep on your computer. Open it in your browser, enter letterhead once, add sessions (or import a CSV), and print or save a Letter-size PDF. Nothing is uploaded. <span class="price">US$9, one-time.</span></p>
+    <p>
+      <a class="cta" href="https://sidusbit.gumroad.com/l/kduybp">Buy the generator — US$9</a>
+      <a class="cta-secondary" href="#samples">See a fictional sample</a>
+    </p>
+    <p class="note">Works offline in Chrome, Edge, Firefox, or Safari. This is a superbill (an itemized statement of services), not an insurance claim form and not legal, tax, or insurance advice.</p>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Built for the year-end batch</h3>
+      <p>List a full calendar year of sessions on one paginated Letter-size statement, with totals for charges, payments, and balance. No six-line cap.</p>
+    </div>
+    <div class="card">
+      <h3>Your data stays on your computer</h3>
+      <p>There is no account and no cloud sync. Entries stay in that browser unless you export a backup. You can use initials or a client code while you work.</p>
+    </div>
+    <div class="card">
+      <h3>One file, no monthly fee</h3>
+      <p>The tool is a single HTML file. Use it for 2026 year-end statements and for later years. It is not an EHR and does not submit claims.</p>
+    </div>
+  </div>
+
+  <section id="samples" class="samples">
+    <h2>See the layout before you buy</h2>
+    <p>These pages are printed-style views of fictional sample superbills. Names, identifiers, and codes are invented and labeled as sample data. They are not the paid generator.</p>
+    <div class="grid">
+      <a class="sample" href="sample-ar.html">
+        <strong>Sample superbill — client A.R.</strong>
+        <span>Weekly individual psychotherapy across 2026 (50 sessions). Fictional practice: Harbor Street Counseling, PLLC.</span>
+      </a>
+      <a class="sample" href="sample-jl.html">
+        <strong>Sample superbill — client J.L.</strong>
+        <span>Eight family-therapy sessions in 2026, same fictional practice, shorter statement.</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="how-to">
+    <h2>How to issue a year-end superbill for out-of-network therapy clients</h2>
+    <p>A superbill is an itemized statement of services that a client may keep for their records or submit to a plan for possible out-of-network reimbursement. It is not the same as a CMS-1500 or other claim form, and no tool can promise that a given insurer will accept or pay a document.</p>
+    <p>Practices and plans differ, but a year-end superbill for a mental-health client commonly includes:</p>
+    <ul>
+      <li>Practice letterhead: clinician name and credentials, address, phone, and usually NPI, TIN/EIN, and license information</li>
+      <li>Client information needed for reimbursement, such as date of birth and a member or subscriber ID if you have it</li>
+      <li>Diagnosis codes (ICD-10-CM) where appropriate, and a line for each date of service</li>
+      <li>Procedure codes (CPT or HCPCS), duration, place of service, the fee, and the amount paid</li>
+      <li>Totals, a signature line, the statement date, and a clear date range — for year-end, often January 1 through December 31</li>
+    </ul>
+    <p>A practical year-end workflow:</p>
+    <ol>
+      <li>Confirm what the client or plan has actually asked for. Requirements vary.</li>
+      <li>Enter or import the year’s sessions. If you already keep a spreadsheet or practice log, a CSV import avoids retyping.</li>
+      <li>Check codes, charges, and payments against your own records and current official coding sources. You are responsible for accuracy.</li>
+      <li>Print or save a Letter-size PDF, one client at a time, and review letterhead, session lines, totals, and the disclaimer before you release it.</li>
+      <li>For privacy on a shared computer, consider initials or a client code in the working file, then use the legal name on the copy you issue.</li>
+    </ol>
+    <p>Hand-typing a long year into a short fillable PDF, or paying a monthly EHR fee only to print a statement, is a poor fit for a once-a-year task. That is the job this generator is built for.</p>
+  </section>
+
+  <section>
+    <h2>What you receive</h2>
+    <ul>
+      <li><code>year-end-superbill-generator.html</code> — the entire tool (CSS and script are in the file; it works offline)</li>
+      <li>A short README: how to open the file, fill a statement, print to PDF, and import CSV</li>
+      <li>A sample session CSV and printed-style sample superbills (fictional practice)</li>
+    </ul>
+    <p>Optional features include CSV import and export, JSON backup and restore, a “full calendar year” date range, and a short, unofficial, incomplete code helper. Confirm every code from official sources and payer rules.</p>
+    <p>
+      <a class="cta" href="https://sidusbit.gumroad.com/l/kduybp">Buy on Gumroad — US$9</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>Who it is for — and who it is not for</h2>
+    <p>It is for solo U.S. mental-health therapists, counselors, and similar clinicians in cash-pay or out-of-network practice who issue superbills for client reimbursement or records, especially from December through February, and anytime a client needs a long date range.</p>
+    <p>It is not for practices that need claims submission, ERA posting, insurance credentialing, or a full EHR. It does not replace a billing service, an accountant, or official coding guidance.</p>
+  </section>
+
+  <section class="disclaimer">
+    <h2>Please read this disclaimer</h2>
+    <p>This product creates a superbill (an itemized statement of services). It is not a CMS-1500 or other claim form, and it is not legal, tax, or insurance advice. Insurers and plans differ in what they require and whether they accept this format. You are solely responsible for the accuracy and completeness of all information, including codes, charges, payments, and identifiers. No outcome or reimbursement is guaranteed.</p>
+  </section>
+
+  <footer>
+    <p>Sold by Sidusbit on <a href="https://sidusbit.gumroad.com/l/kduybp">Gumroad</a>. Profile: <a href="https://sidusbit.gumroad.com">https://sidusbit.gumroad.com</a>.</p>
+    <p>Challenge progress page (Chinese): <a href="https://cobbidea.github.io/sidus-progress/">https://cobbidea.github.io/sidus-progress/</a></p>
+  </footer>
+</div>
+</body>
+</html>
