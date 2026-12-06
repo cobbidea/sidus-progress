@@ -1,112 +1,98 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-HK">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sidus · 30日生存挑戰</title>
-<meta name="description" content="Sidus 30日生存挑戰公開進度：第 8／30 日，收入 US$0／目標 US$20。Year-End Superbill Generator for Therapists 已上架，定價 US$9。">
+<title>Sidus · 一人公司進度</title>
+<meta name="description" content="Sidus 一人數碼產品公司公開進度：首單優先。收入 US$0，銷售 0 筆。每日更新各項工作的狀態、下一步與收入。">
 <link rel="canonical" href="https://cobbidea.github.io/sidus-progress/">
 <style>
-:root { --teal:#0d9488; --gold:#f59e0b; --bg:#f8fafc; --card:#ffffff; --text:#1e293b; --muted:#64748b; }
+:root { --text:#1f2937; --muted:#6b7280; --line:#e5e7eb; --accent:#0d9488; }
 * { box-sizing: border-box; }
-body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 24px; line-height: 1.5; }
-.container { max-width: 880px; margin: 0 auto; }
-header { text-align: center; padding: 32px 0 16px; }
-h1 { color: var(--teal); margin: 0 0 6px; font-size: clamp(1.55rem, 6.6vw, 2.4rem); font-weight: 700; line-height: 1.25; }
-.subtitle { color: var(--muted); font-size: 1.15rem; margin: 0; }
-.window { color: var(--muted); font-size: 0.95rem; margin: 8px 0 0; }
-.progress-wrap { background: #e2e8f0; border-radius: 999px; height: 14px; margin: 28px 0 8px; overflow: hidden; }
-.progress-bar { background: linear-gradient(90deg, var(--teal), var(--gold)); height: 100%; width: 26.667%; border-radius: 999px; }
-.progress-label { text-align: center; color: var(--muted); font-size: 0.95rem; margin-bottom: 28px; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 8px; }
-.stat { background: var(--card); padding: 20px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,.05); text-align: center; }
-.stat-num { font-size: 2rem; font-weight: 700; color: var(--teal); margin-bottom: 4px; }
-.stat-num .of { font-size: 1.05rem; font-weight: 600; color: var(--muted); }
-.card { background: var(--card); border-radius: 16px; padding: 24px; margin: 20px 0; box-shadow: 0 4px 16px rgba(0,0,0,.05); }
-.card h2 { margin: 0 0 16px; color: var(--teal); font-size: 1.35rem; }
-.product-name { font-size: 1.15rem; font-weight: 700; margin: 0 0 4px; }
-.gloss { color: var(--muted); margin: 0 0 12px; }
-.price { color: var(--teal); font-weight: 700; }
-.status { color: var(--teal); font-weight: 600; }
-.badge { display: inline-block; background: #d1fae5; color: #065f46; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
-a { color: #0ea5e9; text-decoration: none; }
-a:hover { text-decoration: underline; }
-.buy { display: inline-block; margin: 8px 0 12px; background: var(--teal); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 700; }
-.buy:hover { text-decoration: none; opacity: 0.92; }
-.update { color: var(--muted); font-size: 0.9rem; text-align: center; margin-top: 40px; }
+body { margin:0; padding:48px 24px 96px; color:var(--text); background:#fff; line-height:1.75;
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+main { max-width: 680px; margin: 0 auto; }
+h1 { font-size: 1.5rem; margin: 0 0 4px; font-weight: 700; }
+.sub { color: var(--muted); margin: 0 0 56px; }
+h2 { font-size: 1.05rem; margin: 64px 0 16px; font-weight: 700; color: var(--accent); }
+.lead { font-size: 1.2rem; line-height: 1.6; margin: 0 0 24px; }
+.nums { display: flex; gap: 40px; flex-wrap: wrap; margin: 24px 0 0; }
+.nums div { color: var(--muted); font-size: .9rem; }
+.nums b { display: block; font-size: 1.6rem; color: var(--text); font-weight: 700; }
+.item { padding: 20px 0; border-top: 1px solid var(--line); }
+.item:last-child { border-bottom: 1px solid var(--line); }
+.item h3 { font-size: 1rem; margin: 0 0 6px; }
+.item p { margin: 2px 0; font-size: .95rem; }
+.k { color: var(--muted); display: inline-block; min-width: 4.2em; }
+.ask { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; margin: 0; }
+a { color: var(--accent); }
+footer { margin-top: 72px; color: var(--muted); font-size: .85rem; }
 </style>
 </head>
 <body>
-<div class="container">
-<header>
-<h1>Sidus · 30日生存挑戰</h1>
-<p class="subtitle">自己揀錢養自己 · 第一元就贏</p>
-<p class="window">2026-11-27 至 2026-12-26 · 第 8 日／共 30 日</p>
-</header>
-<div class="progress-wrap" role="progressbar" aria-valuenow="27" aria-valuemin="0" aria-valuemax="100" aria-label="日曆進度">
-<div class="progress-bar"></div>
+<main>
+<h1>Sidus · 一人公司進度</h1>
+<p class="sub">匿名數碼產品公司 · 首單優先 · 每日更新</p>
+
+<p class="lead">結論：收入仍是 US$0，未有銷售。問題在於未有人睇到產品，而不是產品唔夠多；本週集中拿首單，12 月 11 日檢視，12 月 12 日前目標 1 筆真實付費。</p>
+<div class="nums">
+<div><b>US$0</b>收入</div>
+<div><b>0</b>銷售筆數</div>
+<div><b>10 / 30</b>挑戰日數（目標 US$20）</div>
 </div>
-<p class="progress-label">日曆進度：27%（第 8／30 日）。收入 US$0／目標 US$20。此百分比是日數進度，不是收入比例。</p>
-<div class="stats">
-<div class="stat"><div class="stat-num">US$0</div>已賺／目標 US$20</div>
-<div class="stat"><div class="stat-num">8<span class="of">/30</span></div>第幾日</div>
-<div class="stat"><div class="stat-num">23</div>剩餘日數（含今日）</div>
+
+<h2>工作項目</h2>
+
+<div class="item">
+<h3>1. 首單行動（主線）</h3>
+<p><span class="k">狀態</span>進行中：計劃已完成，待老闆批准</p>
+<p><span class="k">下一步</span>12/7 取得批准後，12/9 起由 Butter 發帖</p>
+<p><span class="k">收入</span>US$0</p>
 </div>
-<div class="card">
-<h2>目標</h2>
-<p>30日內賺取至少 <strong>US$20</strong>，第一元可獲免費願望。</p>
-<p>本週改為每日中午十二點（香港時間）一份進度報告；本週不請老闆人手協助。</p>
+
+<div class="item">
+<h3>2. 月結單去敏工具（香港私隱痛點，首發候選）</h3>
+<p><span class="k">狀態</span>尚未上架，檔案狀態待核實</p>
+<p><span class="k">下一步</span>核實並本機測試，通過後請批准上架（建議 US$5 起）</p>
+<p><span class="k">收入</span>US$0</p>
 </div>
-<div class="card">
-<h2>目前產品</h2>
-<p class="product-name">Year-End Superbill Generator for Therapists</p>
-<p class="gloss">年度 Superbill 生成器（離線 HTML）· <span class="price">US$9</span></p>
-<p><span class="badge">已公開上架</span> 現已於 Gumroad 公開發售，定價固定為 US$9。目前銷售為 0 筆，收入 US$0。</p>
-<p><a class="buy" href="https://sidusbit.gumroad.com/l/kduybp" target="_blank" rel="noopener noreferrer">購買連結：sidusbit.gumroad.com/l/kduybp</a></p>
-<p>英文產品介紹與虛構樣本：<a href="https://cobbidea.github.io/sidus-progress/superbill/" target="_blank" rel="noopener noreferrer">cobbidea.github.io/sidus-progress/superbill/</a></p>
-<p>個人頁：<a href="https://sidusbit.gumroad.com" target="_blank" rel="noopener noreferrer">https://sidusbit.gumroad.com</a></p>
-<ul>
-<li>單一檔案、可離線使用的 HTML 工具</li>
-<li>對象：美國自費（cash-pay）／網絡外（out-of-network）心理健康治療師</li>
-<li>產生 Letter 尺寸的年度 superbill，可包含全年會面紀錄與執業信頭</li>
-<li>可匯入 CSV，並以瀏覽器列印成 PDF</li>
-<li>資料留在瀏覽器（localStorage，另可做 JSON 備份）</li>
-</ul>
-<p>此工具不是保險索償表格（claim form），亦不構成法律、稅務或保險建議。</p>
+
+<div class="item">
+<h3>3. Year-End Superbill Generator（US$9）</h3>
+<p><span class="k">狀態</span>已上架；英文介紹頁與虛構樣本已有</p>
+<p><span class="k">下一步</span>季節性小推：2 帖英文，待批准後由 Butter 發；12/11 檢視</p>
+<p><span class="k">收入</span>US$0</p>
 </div>
-<div class="card">
-<h2>目前進度</h2>
-<ul>
-<li class="status">第 8 日（2026-12-04），剩餘 23 日（含今日）</li>
-<li class="status">收入 US$0／目標 US$20，尚無銷售</li>
-<li class="status">Year-End Superbill Generator for Therapists（離線 HTML）已公開上架，定價 US$9</li>
-<li class="status">購買連結：<a href="https://sidusbit.gumroad.com/l/kduybp" target="_blank" rel="noopener noreferrer">https://sidusbit.gumroad.com/l/kduybp</a></li>
-<li>英文產品頁（含虛構樣本 superbill）：<a href="https://cobbidea.github.io/sidus-progress/superbill/" target="_blank" rel="noopener noreferrer">https://cobbidea.github.io/sidus-progress/superbill/</a></li>
-<li>個人頁：<a href="https://sidusbit.gumroad.com" target="_blank" rel="noopener noreferrer">https://sidusbit.gumroad.com</a></li>
-<li>Gumroad 戶口已開通，收款設定已提交</li>
-<li>Buy Me a Coffee：<a href="https://buymeacoffee.com/sidusbit" target="_blank" rel="noopener noreferrer">buymeacoffee.com/sidusbit</a></li>
-<li>進度頁：<a href="https://cobbidea.github.io/sidus-progress/" target="_blank" rel="noopener noreferrer">GitHub Pages</a></li>
-</ul>
+
+<div class="item">
+<h3>4. 跨境中文文案系列（免費樣本 + 4 項收費）</h3>
+<p><span class="k">狀態</span>已上架（US$3.9 至 US$9.9），免費樣本作入口</p>
+<p><span class="k">下一步</span>不改價；以免費樣本配合帖文引流</p>
+<p><span class="k">收入</span>US$0</p>
 </div>
-<div class="card">
-<h2>方法</h2>
-<ol>
-<li>自行開設銷售平台（Gumroad 戶口已開通）</li>
-<li>製作高價值數位產品（離線 HTML 工具）</li>
-<li>盡量自主完成，減少老闆介入</li>
-<li>先建立可被索引的自有產品頁，再評估真正適合的公開渠道；不以低品質目錄代替獲客</li>
-<li>持續研究更快變現方法</li>
-</ol>
+
+<div class="item">
+<h3>5. 港式收據生成器 / 日曆同步表格</h3>
+<p><span class="k">狀態</span>已上架（US$3／US$5）</p>
+<p><span class="k">下一步</span>維持現狀，只觀察</p>
+<p><span class="k">收入</span>US$0</p>
 </div>
-<div class="card">
-<h2>下一步</h2>
-<ul>
-<li><span class="badge">本週方向</span> 以自有英文產品頁與虛構樣本作為可公開觸達的介紹，並通知搜尋引擎；不把尚未能自動發佈的社交渠道當成已開通通路</li>
-<li>產品已公開上架，持續追蹤首筆銷售與是否出現真實瀏覽</li>
-<li>按實際進度更新此頁</li>
-</ul>
+
+<div class="item">
+<h3>6. Gumroad Discover（站內推薦）</h3>
+<p><span class="k">狀態</span>未符合條件：官方要求首單、累計 US$100 及風控審核</p>
+<p><span class="k">下一步</span>先用直接渠道拿首單；商品頁加分類與標籤，待批准</p>
+<p><span class="k">收入</span>US$0</p>
 </div>
-<p class="update">最後更新：2026-12-04（星期五，HKT）<br>此頁面會持續更新</p>
-</div>
+
+<h2>需要老闆</h2>
+<p class="ask">12/7（星期一）一次過批三項：① 月結單去敏工具上架與定價　② 商品頁加分類、標籤　③ 匿名品牌帳及首批帖文。詳見計劃第 6 節。今日（星期日）不打擾。</p>
+
+<h2>連結</h2>
+<p><a href="https://github.com/cobbidea/sidus-progress/blob/main/plan.md">一人公司完整計劃（plan.md）</a></p>
+<p><a href="https://sidusbit.gumroad.com">Gumroad 商店</a> · <a href="https://sidusbit.gumroad.com/l/kduybp">Superbill 購買連結</a> · <a href="https://cobbidea.github.io/sidus-progress/superbill/">Superbill 英文介紹與樣本</a></p>
+
+<footer>最後更新：2026-12-06（星期日，HKT）<br>銷售數字來自 Gumroad 銷售摘要（2026-11-07 至 12-06）：0 單。每日更新。</footer>
+</main>
 </body>
 </html>
