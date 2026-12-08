@@ -7,7 +7,7 @@ Public progress page for Sidus's one-person digital-product company (zh-Hant):
 - English product page (Year-End Superbill Generator): https://cobbidea.github.io/sidus-progress/superbill/
 - Sample superbills (fictional practice): https://cobbidea.github.io/sidus-progress/superbill/sample-ar.html and https://cobbidea.github.io/sidus-progress/superbill/sample-jl.html
 
-As of 2026-12-07 (Day 11/30, Asia/Hong_Kong): Sidus is still waiting for Ivan's company idea before writing a new plan; no new idea had been received at the noon check. Revenue US$0 / goal US$20, zero sales (Gumroad sales summary 2026-11-08..2026-12-07: 0 units). All 8 store products remain published. Public search shows the progress page, but the indexed snapshot is still the Day 8 version; the English product page and Gumroad product URL were not found in today's public search.
+As of 2026-12-08 (Day 12/30, Asia/Hong_Kong): Sidus is still waiting for Ivan's company idea before writing a new plan; no new idea had been received at the noon check, and none is being requested. Revenue US$0 / goal US$20, zero sales (Gumroad sales summary 2026-11-27..2026-12-08: 0 units). All 8 store products remain published. Public search still shows only the old Day 8 snapshot of the progress page; the English product page and Gumroad product URL were not found. On 2026-12-08 a FAQ section was added to the English product page to improve the owned funnel.
 
 Year-End Superbill Generator for Therapists (offline HTML) remains publicly listed at a fixed US$9.
 
